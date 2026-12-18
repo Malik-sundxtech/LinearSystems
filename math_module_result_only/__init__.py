@@ -3,7 +3,7 @@
 from .complex_numbers import argument, modulus
 from .fourier_series import fourier_coefficients, integrate_pieces
 from .fourier_transform import fourier_angular
-from .laplace_transform import inverse_laplace_transform, laplace_transform
+from .laplace_transform import inverse_laplace_transform, laplace_transform, solve_ode_laplace
 from .linear_algebra import fit_polynomial, polynomial_condition_system, rotation_matrix_2d
 from .numerical_methods import (
     cumulative_trapezoid, euler_method, simpson_rule, trapezoidal_rule,
@@ -21,7 +21,7 @@ __all__ = [
     "T", "a", "n", "omega", "s", "t", "x", "y", "z",
     "argument", "modulus",
     "fourier_angular", "fourier_coefficients", "integrate_pieces",
-    "inverse_laplace_transform", "laplace_transform",
+    "inverse_laplace_transform", "laplace_transform", "solve_ode_laplace",
     "simpson_rule", "trapezoidal_rule", "fundamental_period",
     "cumulative_trapezoid", "euler_method",
     "curl", "divergence", "gradient", "laplacian", "scalar_potential",
