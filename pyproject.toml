@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linear-systems-python"
+version = "0.1.0"
+description = "Python exercises and reusable helper functions for the Linear Systems course"
+requires-python = ">=3.11"
+dependencies = [
+    "ipykernel>=6.29",
+    "ipython>=8.20",
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "sympy>=1.12",
+]
+
+[tool.setuptools.packages.find]
+include = ["math_module_result_only*"]
