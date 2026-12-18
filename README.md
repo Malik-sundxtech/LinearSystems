@@ -1,14 +1,10 @@
 # Linear Systems Exam 
 
-A reusable notebook for Fourier series/transforms, Laplace transforms and RC/LCR circuits, numerical calculus, vector calculus in 2D and 3D, curve geometry, and Gauss/Stokes theorems. Each section has an example question and editable inputs.
+## How to use
+Run install_venv.py (installs .venv and libraries) \
+See examples in opgaver_results_only and opgaver_w_mellemregninger
 
-**How to use:** run cells from top to bottom. For a new exercise, replace the example function, interval, coefficients, or vector field in the marked input cells, then rerun that section. Keep exact values such as `sp.Rational(1, 3)` when possible; use `sp.N(...)` when you need a decimal. If SymPy is missing from the notebook kernel, install it in a separate cell with `%pip install sympy`, then restart the kernel.
-
-## Common Python and SymPy notation
-
-The imports cell below loads `x`, `t`, `s`, and the other shared symbols. Use `sp.` for SymPy commands because the notebook starts with `import sympy as sp`.
-
-### Writing expressions and functions
+## Writing expressions and functions
 
 | Math notation / task | Python with SymPy |
 |---|---|
@@ -31,7 +27,7 @@ The imports cell below loads `x`, `t`, `s`, and the other shared symbols. Use `s
 
 Heaviside is a switch that turns on at its step location. DiracDelta represents an ideal impulse: its point value is not an ordinary finite height, but its total area is 1. A Piecewise expression chooses a formula according to its conditions.
 
-### Symbols, assumptions, equations, and algebra
+## Symbols, assumptions, equations, and algebra
 
 | Task | Python with SymPy |
 |---|---|
@@ -50,11 +46,7 @@ Assumptions such as real, positive, and integer tell SymPy what values are allow
 
 Use `sp.Eq(left, right)` to write an equation. A single `=` in Python assigns a value to a name; it does not mean “equals.” Also, `^` is bitwise XOR in Python, so write `x**2` for $x^2$.
 
-### Interpreting signs and values
-
-A sign has meaning from the quantity it belongs to. A negative coordinate or scalar may simply lie below the chosen zero reference. A negative vector component points opposite to that coordinate axis. A negative derivative means the function decreases as its input increases. A negative Fourier coefficient flips that sine or cosine contribution, changing phase; it does not mean negative frequency or negative signal energy. Negative divergence indicates net inward flow (a sink), while positive divergence indicates net outward flow (a source). A negative definite integral is signed area below the axis, not an error by itself.
-
-### Calculus and series
+## Calculus and series
 
 | Math task | Python with SymPy |
 |---|---|
@@ -70,7 +62,7 @@ A derivative measures local change: a positive value means the function rises as
 
 For exact fractions, write `sp.Rational(1, 3)` instead of `1/3`; otherwise Python creates an ordinary decimal before SymPy sees the expression.
 
-### Fourier and Laplace transforms
+## Fourier and Laplace transforms
 
 This notebook uses angular frequency for the Fourier transform, so the safest way to match its convention is to enter the defining integrals directly:
 
@@ -90,7 +82,7 @@ f_back = sp.inverse_laplace_transform(F_s, s, t)
 
 The Laplace variable s is generally complex, s = σ + iω. Its real part σ controls the exponential weighting: positive σ damps later-time values in the integral, while negative σ amplifies them. Whether the transform converges depends on the function and its region of convergence.
 
-### Vectors, curves, and Gauss/Stokes calculations
+## Vectors, curves, and Gauss/Stokes calculations
 
 Create a vector or matrix with `sp.Matrix`. For vectors `u` and `v`, use `u.dot(v)` for a dot product and `u.cross(v)` for a 3D cross product. For a vector field `F = sp.Matrix([P, Q, R])`, common 3D operators can be written as:
 
