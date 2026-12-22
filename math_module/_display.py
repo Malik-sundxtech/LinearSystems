@@ -1,4 +1,4 @@
-"""Small display helpers that show the intermediate steps (mellemregninger).
+"""Small display helpers that show the intermediate steps.
 
 Only cheap operations happen here: ``sp.latex`` on objects that are already
 computed or on unevaluated ``sp.Integral``/``sp.Derivative`` objects. Nothing
@@ -15,8 +15,13 @@ def tex(obj):
     return obj if isinstance(obj, str) else sp.latex(obj)
 
 
+def section(text):
+    """Show a section heading with a rule above it (one per part of the answer)."""
+    display(Markdown(f"---\n### {text}"))
+
+
 def title(text):
-    """Show a bold heading for the calculation."""
+    """Show a bold sub-heading inside a section."""
     display(Markdown(f"**{text}**"))
 
 

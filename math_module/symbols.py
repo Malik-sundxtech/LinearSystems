@@ -1,4 +1,4 @@
-"""Shared symbols used by the Linear Systems exam notebook."""
+"""Shared symbols used by all modules."""
 
 import sympy as sp
 

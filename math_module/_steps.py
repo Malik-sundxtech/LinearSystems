@@ -9,8 +9,8 @@ never shows anything itself. The callers run it through
   dropped instead of making the notebook load forever, and
 * nothing is shown half-way: either all the extra steps appear or none do.
 
-The answer a function returns is always computed the same way as in
-``math_module_result_only``; the steps here are only for display.
+The answer a function returns never depends on these steps; they are
+only for display.
 """
 
 import sympy as sp

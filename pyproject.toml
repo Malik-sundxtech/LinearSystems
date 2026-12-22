@@ -16,4 +16,4 @@ dependencies = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["math_module_result_only*", "math_module_w_mellemregninger*"]
+include = ["math_module*", "layout_module*"]

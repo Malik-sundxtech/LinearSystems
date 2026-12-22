@@ -5,7 +5,7 @@ import sympy as sp
 from . import _display as d
 
 
-def modulus_mellemregninger(expression, *, show=True):
+def modulus(expression, *, show=True):
     """Return a readable modulus, preserving real expressions inside bars.
 
     With ``show=True`` the real and imaginary parts and |z| = sqrt(Re^2 + Im^2)
@@ -23,8 +23,9 @@ def modulus_mellemregninger(expression, *, show=True):
         reason = None
 
     if show:
-        d.title("Modulus")
+        d.section("Complex number")
         d.chain("z", value)
+        d.section("Step by step")
         if reason:
             d.math(reason)
         else:
@@ -33,6 +34,7 @@ def modulus_mellemregninger(expression, *, show=True):
             d.chain(r"\operatorname{Im}(z)", im_part)
             d.math(r"|z| = \sqrt{\operatorname{Re}(z)^2 + \operatorname{Im}(z)^2} = \sqrt{"
                    + sp.latex(re_part**2 + im_part**2, order="none") + "}")
+        d.section("Modulus")
         d.result("|z|", result)
     return result
 
@@ -54,7 +56,7 @@ def _exponential_phase(value):
     return None, None
 
 
-def argument_mellemregninger(expression, *, return_in_arg=True, show=True):
+def argument(expression, *, return_in_arg=True, show=True):
     """Return an argument in radians.
 
     By default, return SymPy's principal argument. For a real-valued
@@ -65,8 +67,9 @@ def argument_mellemregninger(expression, *, return_in_arg=True, show=True):
     """
     value = sp.sympify(expression)
     if show:
-        d.title("Argument")
+        d.section("Complex number")
         d.chain("z", value)
+        d.section("Step by step")
 
     if value.is_zero is True:
         if show:
@@ -82,6 +85,7 @@ def argument_mellemregninger(expression, *, return_in_arg=True, show=True):
         if show:
             d.math(r"z \text{ is real: } \arg(z) = 0 \text{ for } z>0,\ "
                    r"\pi \text{ for } z<0")
+            d.section("Argument")
             d.result(r"\arg(z)", result)
         return result
 
@@ -92,6 +96,7 @@ def argument_mellemregninger(expression, *, return_in_arg=True, show=True):
                 d.note("Rewrite as a positive amplitude times one exponential "
                        "$A\\,e^{i\\theta}$ and read off $\\theta$:")
                 d.chain("z", exponential_form)
+                d.section("Argument")
                 d.result(r"\theta", phase)
             return phase
 
@@ -102,5 +107,40 @@ def argument_mellemregninger(expression, *, return_in_arg=True, show=True):
         d.chain(r"\operatorname{Im}(z)", im_part)
         d.math(r"\arg(z) = \operatorname{atan2}\big(\operatorname{Im}(z),\,"
                r"\operatorname{Re}(z)\big) \in (-\pi, \pi]")
+        d.section("Argument")
         d.result(r"\arg(z)", result)
     return result
+
+
+def harmonic_form(expression, variable, *, show=True):
+    """Rewrite ``a*cos(w*t) + b*sin(w*t)`` as ``R*cos(w*t - phi)``.
+
+    Returns ``(R, phi)`` with ``R = sqrt(a^2 + b^2)`` and ``phi = atan2(b, a)``.
+    """
+    expression = sp.expand(sp.sympify(expression))
+    trig = [f for f in expression.atoms(sp.sin, sp.cos) if f.has(variable)]
+    if not trig:
+        raise ValueError("The expression has no cos/sin of the variable.")
+    argument_ = trig[0].args[0]
+    a_coef = expression.coeff(sp.cos(argument_))
+    b_coef = expression.coeff(sp.sin(argument_))
+    if sp.simplify(expression - a_coef * sp.cos(argument_) - b_coef * sp.sin(argument_)) != 0:
+        raise ValueError("The expression must be a*cos(w*t) + b*sin(w*t).")
+    R = sp.sqrt(sp.simplify(a_coef**2 + b_coef**2))
+    phi = sp.simplify(sp.atan2(b_coef, a_coef))
+    if show:
+        u = sp.latex(argument_)
+        d.section("Function")
+        d.chain("z(" + sp.latex(variable) + ")", expression)
+        d.section("Step by step")
+        d.math(r"a\cos " + u + r" + b\sin " + u + r" = R\cos(" + u + r" - \varphi),\qquad "
+               r"R = \sqrt{a^2 + b^2},\quad \varphi = \operatorname{atan2}(b, a)")
+        d.math(r"a = " + sp.latex(a_coef) + r",\quad b = " + sp.latex(b_coef))
+        d.chain("R", r"\sqrt{\left(" + sp.latex(a_coef) + r"\right)^2 + \left(" + sp.latex(b_coef)
+                + r"\right)^2}", R)
+        d.chain(r"\varphi", r"\operatorname{atan2}\left(" + sp.latex(b_coef) + ", "
+                + sp.latex(a_coef) + r"\right)", phi)
+        d.section("Harmonic form")
+        d.result("z(" + sp.latex(variable) + ")", sp.latex(R) + r"\cos\left(" + sp.latex(argument_)
+                 + " - " + sp.latex(phi) + r"\right)")
+    return R, phi
